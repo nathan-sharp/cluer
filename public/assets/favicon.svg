@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#232436" />
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#C38D69" stroke-width="2.5" />
+  <!-- Minimal Collie ear silhouette top -->
+  <path d="M16 26 L21 12 L29 22 Z" fill="#794635" />
+  <path d="M48 26 L43 12 L35 22 Z" fill="#794635" />
+  <!-- Terminal prompt >_ -->
+  <path d="M18 33 L28 40 L18 47" fill="none" stroke="#A6C4DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="33" y1="47" x2="46" y2="47" stroke="#E8CDAF" stroke-width="4" stroke-linecap="round" />
+</svg>

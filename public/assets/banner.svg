@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="banner-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#232436" />
+      <stop offset="55%" stop-color="#48495d" />
+      <stop offset="100%" stop-color="#232436" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#BDBAC3" stroke-width="1" stroke-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#banner-grad)" />
+  <rect width="1200" height="400" fill="url(#grid)" />
+
+  <!-- Warm Collie color ribbons -->
+  <path d="M0 320 Q300 250 620 310 T1200 260 L1200 400 L0 400 Z" fill="#794635" opacity="0.32" />
+  <path d="M0 350 Q380 290 760 345 T1200 315 L1200 400 L0 400 Z" fill="#C38D69" opacity="0.22" />
+  <path d="M0 374 Q420 340 840 374 T1200 356 L1200 400 L0 400 Z" fill="#A56F68" opacity="0.2" />
+
+  <!-- IT circuit traces -->
+  <g stroke="#A6C4DC" stroke-width="2.5" fill="none" opacity="0.5">
+    <path d="M80 96 H260 L300 136 H440" />
+    <path d="M1120 112 H920 L876 156 H740" />
+    <path d="M140 212 H280 L316 176" />
+    <path d="M1040 220 H890 L850 180" />
+  </g>
+  <g fill="#A6C4DC" opacity="0.75">
+    <circle cx="80" cy="96" r="5" />
+    <circle cx="440" cy="136" r="5" />
+    <circle cx="1120" cy="112" r="5" />
+    <circle cx="740" cy="156" r="5" />
+    <circle cx="140" cy="212" r="4" />
+    <circle cx="1040" cy="220" r="4" />
+  </g>
+
+  <!-- Subtle terminal tag top-right -->
+  <rect x="944" y="40" width="212" height="36" rx="8" fill="#232436" fill-opacity="0.7" stroke="#A6C4DC" stroke-opacity="0.45" stroke-width="1.5" />
+  <circle cx="964" cy="58" r="4.5" fill="#A56F68" />
+  <circle cx="980" cy="58" r="4.5" fill="#C38D69" />
+  <circle cx="996" cy="58" r="4.5" fill="#A6C4DC" />
+  <path d="M1018 53 L1026 58 L1018 63 M1034 63 H1052" stroke="#E8CDAF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>
