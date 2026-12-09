@@ -46,8 +46,8 @@ describe("Project structure and Cloudflare Workers configuration", () => {
       "public/404.html",
       "public/css/styles.css",
       "public/js/app.js",
-      "public/assets/avatar.svg",
-      "public/assets/favicon.svg",
+      "public/assets/avatar.jpg",
+      "public/assets/favicon.png",
     ];
 
     // Act & Assert
@@ -98,6 +98,7 @@ describe("HTML content and CSP compliance", () => {
   it("renders Cluer profile details and all four social links safely", () => {
     // Arrange
     const html = readWorkspaceFile("public/index.html");
+    const notFoundHtml = readWorkspaceFile("public/404.html");
 
     // Act
     const targetBlankMatches = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)];
@@ -109,6 +110,9 @@ describe("HTML content and CSP compliance", () => {
     assert.equal(html.includes("IT"), true);
     assert.equal(html.includes("banner-frame"), false);
     assert.equal(html.includes("banner.svg"), false);
+    assert.equal(html.includes("/assets/avatar.jpg"), true);
+    assert.equal(html.includes("/assets/favicon.png"), true);
+    assert.equal(notFoundHtml.includes("/assets/favicon.png"), true);
 
     for (const platform of ["Bluesky", "Twitter", "Instagram", "YouTube"]) {
       assert.equal(html.includes(platform), true, `Missing link platform: ${platform}`);

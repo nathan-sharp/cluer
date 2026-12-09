@@ -8,11 +8,10 @@ Built with plain HyperText Markup Language (HTML), Cascading Style Sheets (CSS),
 - Node.js 22 or newer (for running local tests and Wrangler CLI)
 - Git access to `https://github.com/nathan-sharp/cluer.git`
 
-## Replace Placeholder Artwork
+## Replace Artwork
 
-1. Save Cluer's final avatar image to `public/assets/` (for example, `avatar.webp` or `avatar.png`).
-2. Update the `src` attribute on `.avatar-image` in `public/index.html`.
-3. Update the `og:image` meta tag in `public/index.html` if the avatar file name changes.
+1. Save Cluer's avatar image to `public/assets/avatar.jpg` (or update `.avatar-image` and `og:image` in `public/index.html`).
+2. Save Cluer's favicon image to `public/assets/favicon.png` (or update the `<link rel="icon">` tags in `public/index.html` and `public/404.html`).
 
 ## Replace Placeholder Social Links
 
