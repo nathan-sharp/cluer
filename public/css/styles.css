@@ -52,7 +52,6 @@ body {
   max-width: 520px;
   background-color: var(--color-bg);
   border: 2px solid var(--color-surface);
-  border-top: 4px solid var(--color-caramel);
   border-radius: var(--radius-card);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
   overflow: hidden;
@@ -195,7 +194,6 @@ body {
 }
 
 .link-button:focus-visible,
-.copy-button:focus-visible,
 .home-button:focus-visible {
   outline: 2px solid var(--color-sky);
   outline-offset: 3px;
@@ -249,16 +247,6 @@ body {
   transform: translate(2px, -2px);
 }
 
-.card-footer {
-  margin-top: 22px;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.copy-button,
 .home-button {
   display: inline-flex;
   align-items: center;
@@ -277,16 +265,9 @@ body {
   transition: border-color 160ms ease, transform 160ms ease;
 }
 
-.copy-button:hover,
 .home-button:hover {
   border-color: var(--color-sky);
   transform: translateY(-1px);
-}
-
-.footer-note {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--color-silver);
 }
 
 .status-toast {
@@ -324,8 +305,7 @@ body {
   }
 
   .identity-block,
-  .links-nav,
-  .card-footer {
+  .links-nav {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -344,14 +324,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .link-button,
   .link-arrow,
-  .copy-button,
   .home-button {
     transition: none;
   }
 
   .link-button:hover,
   .link-button:hover .link-arrow,
-  .copy-button:hover,
   .home-button:hover {
     transform: none;
   }

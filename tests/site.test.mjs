@@ -8,7 +8,6 @@ import {
   isPlaceholderLink,
   formatPlaceholderNotice,
   showStatusMessage,
-  copyCurrentUrl,
   initApp,
 } from "../public/js/app.js";
 
@@ -47,6 +46,7 @@ describe("Project structure and Cloudflare Workers configuration", () => {
       "public/css/styles.css",
       "public/js/app.js",
       "public/assets/avatar.jpg",
+      "public/assets/favicon.svg",
       "public/assets/favicon.png",
     ];
 
@@ -110,8 +110,13 @@ describe("HTML content and CSP compliance", () => {
     assert.equal(html.includes("IT"), true);
     assert.equal(html.includes("banner-frame"), false);
     assert.equal(html.includes("banner.svg"), false);
+    assert.equal(html.includes("card-footer"), false);
+    assert.equal(html.includes("copy-url-btn"), false);
+    assert.equal(html.includes("Hosted on Cloudflare Workers"), false);
     assert.equal(html.includes("/assets/avatar.jpg"), true);
+    assert.equal(html.includes("/assets/favicon.svg"), true);
     assert.equal(html.includes("/assets/favicon.png"), true);
+    assert.equal(notFoundHtml.includes("/assets/favicon.svg"), true);
     assert.equal(notFoundHtml.includes("/assets/favicon.png"), true);
 
     for (const platform of ["Bluesky", "Twitter", "Instagram", "YouTube"]) {
@@ -149,6 +154,24 @@ describe("HTML content and CSP compliance", () => {
 });
 
 describe("CSS palette and WCAG 2.1 AA contrast compliance", () => {
+  it("omits top colored card bar and keeps crisp SVG and 256x256 PNG favicons", () => {
+    // Arrange
+    const css = readWorkspaceFile("public/css/styles.css");
+    const svg = readWorkspaceFile("public/assets/favicon.svg");
+    const pngBuf = readFileSync(path.join(ROOT, "public/assets/favicon.png"));
+
+    // Act
+    const pngWidth = pngBuf.readUInt32BE(16);
+    const pngHeight = pngBuf.readUInt32BE(20);
+
+    // Assert
+    assert.equal(css.includes("border-top: 4px solid var(--color-caramel)"), false);
+    assert.equal(svg.includes('shape-rendering="crispEdges"'), true);
+    assert.equal(svg.includes('viewBox="0 0 8 8"'), true);
+    assert.equal(pngWidth, 256);
+    assert.equal(pngHeight, 256);
+  });
+
   it("includes all eight requested palette hex colors", () => {
     // Arrange
     const css = readWorkspaceFile("public/css/styles.css").toLowerCase();
@@ -228,32 +251,6 @@ describe("Client JavaScript behavior (AAA unit tests)", () => {
     );
   });
 
-  it("copies URL when clipboard succeeds and handles errors cleanly", async () => {
-    // Arrange
-    let copiedValue = "";
-    const goodClipboard = {
-      async writeText(value) {
-        copiedValue = value;
-      },
-    };
-    const failingClipboard = {
-      async writeText() {
-        throw new Error("Permission denied");
-      },
-    };
-
-    // Act
-    const successResult = await copyCurrentUrl(goodClipboard, "https://cluer.njsharp.workers.dev/");
-    const failureResult = await copyCurrentUrl(failingClipboard, "https://cluer.njsharp.workers.dev/");
-    const emptyUrlResult = await copyCurrentUrl(goodClipboard, "");
-
-    // Assert
-    assert.equal(successResult.ok, true);
-    assert.equal(copiedValue, "https://cluer.njsharp.workers.dev/");
-    assert.equal(failureResult.ok, false);
-    assert.equal(emptyUrlResult.ok, false);
-  });
-
   it("intercepts placeholder link click and updates status toast in DOM", async () => {
     // Arrange
     const listeners = new Map();
@@ -264,32 +261,18 @@ describe("Client JavaScript behavior (AAA unit tests)", () => {
         listeners.set(`link:${type}`, fn);
       },
     };
-    const copyBtn = {
-      addEventListener(type, fn) {
-        listeners.set(`copy:${type}`, fn);
-      },
-    };
     const mockDoc = {
       getElementById(id) {
         if (id === "status-toast") return toastEl;
-        if (id === "copy-url-btn") return copyBtn;
         return null;
       },
       querySelectorAll() {
         return [placeholderLink];
       },
     };
-    const mockWin = {
-      location: { href: "https://cluer.njsharp.workers.dev/" },
-      navigator: {
-        clipboard: {
-          async writeText() {},
-        },
-      },
-    };
 
     let defaultPrevented = false;
-    initApp(mockDoc, mockWin);
+    initApp(mockDoc);
 
     // Act
     const clickHandler = listeners.get("link:click");
@@ -298,13 +281,14 @@ describe("Client JavaScript behavior (AAA unit tests)", () => {
         defaultPrevented = true;
       },
     });
-    const copyHandler = listeners.get("copy:click");
-    await copyHandler();
 
     // Assert
     assert.equal(defaultPrevented, true);
     assert.equal(toastEl.hidden, false);
-    assert.equal(toastEl.textContent, "Copied Cluer's page URL to clipboard.");
+    assert.equal(
+      toastEl.textContent,
+      "Placeholder link for YouTube. Update the URL in public/index.html."
+    );
 
     // Cleanup timer via showStatusMessage with immediate short timeout check
     const shown = showStatusMessage(toastEl, "Done", 10);

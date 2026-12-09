@@ -58,34 +58,11 @@ export function showStatusMessage(toastEl, message, durationMs = 4000) {
 }
 
 /**
- * Copies the provided URL string using the browser Clipboard API.
- * @param {{ writeText?: (value: string) => Promise<void> } | null | undefined} clipboard
- * @param {string} href
- * @returns {Promise<{ ok: boolean, message: string }>}
- */
-export async function copyCurrentUrl(clipboard, href) {
-  if (typeof href !== "string" || href.trim().length === 0) {
-    return { ok: false, message: "No page URL available to copy." };
-  }
-  if (!clipboard || typeof clipboard.writeText !== "function") {
-    return { ok: false, message: "Clipboard access is unavailable in this browser." };
-  }
-
-  try {
-    await clipboard.writeText(href);
-    return { ok: true, message: "Copied Cluer's page URL to clipboard." };
-  } catch {
-    return { ok: false, message: "Could not copy the URL. Copy it from the address bar." };
-  }
-}
-
-/**
- * Binds interactive handlers for placeholder links and URL copying.
+ * Binds interactive handlers for placeholder links.
  * @param {Document} doc
- * @param {Window} win
  */
-export function initApp(doc, win) {
-  if (!doc || !win) {
+export function initApp(doc) {
+  if (!doc) {
     return;
   }
 
@@ -102,18 +79,8 @@ export function initApp(doc, win) {
       showStatusMessage(toastEl, formatPlaceholderNotice(platform));
     });
   }
-
-  const copyBtn = doc.getElementById("copy-url-btn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const clipboard = win.navigator ? win.navigator.clipboard : null;
-      const href = win.location ? win.location.href : "";
-      const result = await copyCurrentUrl(clipboard, href);
-      showStatusMessage(toastEl, result.message);
-    });
-  }
 }
 
-if (typeof document !== "undefined" && typeof window !== "undefined") {
-  initApp(document, window);
+if (typeof document !== "undefined") {
+  initApp(document);
 }

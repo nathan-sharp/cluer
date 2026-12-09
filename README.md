@@ -11,7 +11,7 @@ Built with plain HyperText Markup Language (HTML), Cascading Style Sheets (CSS),
 ## Replace Artwork
 
 1. Save Cluer's avatar image to `public/assets/avatar.jpg` (or update `.avatar-image` and `og:image` in `public/index.html`).
-2. Save Cluer's favicon image to `public/assets/favicon.png` (or update the `<link rel="icon">` tags in `public/index.html` and `public/404.html`).
+2. Save Cluer's crisp pixel-art or vector favicons to `public/assets/favicon.svg` and `public/assets/favicon.png` (or update the `<link rel="icon">` tags in `public/index.html` and `public/404.html`).
 
 ## Replace Placeholder Social Links
 
