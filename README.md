@@ -11,9 +11,8 @@ Built with plain HyperText Markup Language (HTML), Cascading Style Sheets (CSS),
 ## Replace Placeholder Artwork
 
 1. Save Cluer's final avatar image to `public/assets/` (for example, `avatar.webp` or `avatar.png`).
-2. Save Cluer's final banner image to `public/assets/` (for example, `banner.webp` or `banner.png`).
-3. Update the `src` attributes on `.banner-image` and `.avatar-image` in `public/index.html`.
-4. Update the `og:image` meta tag in `public/index.html` if the avatar file name changes.
+2. Update the `src` attribute on `.avatar-image` in `public/index.html`.
+3. Update the `og:image` meta tag in `public/index.html` if the avatar file name changes.
 
 ## Replace Placeholder Social Links
 
